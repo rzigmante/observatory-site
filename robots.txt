@@ -1,0 +1,3 @@
+/Tai failas, kuris nurodo paieškos sistemoms, ką jos gali ar negali indeksuoti. Pvz.:/
+User-agent: *
+Disallow:

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYGNUS-X1 SOLAR OBSERVATORY - Saulės vaizdai ir edukacija</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta
+      name="description"
+      content="CYGNUS-X1 Solar Observatory – Saulės stebėjimo nuotraukos, edukacinė medžiaga ir tiesioginės transliacijos iš NASA ir ESA."
+    />
+    <meta
+      name="keywords"
+      content="Saulė, observatorija, saulės nuotraukos, saulės dėmės, tiesioginė transliacija, edukacija, NASA, SOHO, astronomija"
+    />
+    <meta name="author" content="CYGNUS-X1 Solar Observatory" />
+  </head>
+  <!-- Google Analytics tag (gtag.js) -->
+  <script>
+    function loadGoogleAnalytics() {
+      const script = document.createElement("script");
+      script.setAttribute("async", "");
+      script.setAttribute(
+        "src",
+        "https://www.googletagmanager.com/gtag/js?id=G-HPQ9K0XF5M"
+      );
+      document.head.appendChild(script);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", "G-HPQ9K0XF5M");
+    }
+
+    // Patikrina, ar naudotojas sutiko su statistiniais slapukais
+    const statsConsent = localStorage.getItem("cookieConsentStatistics");
+    if (statsConsent === "true") {
+      loadGoogleAnalytics();
+    }
+  </script>
+
+  <body>
+    <!-- LOGOTIPAS -->
+    <header>
+      <div class="logo">
+        <img src="Cygnus-X1.jpg" alt="Logotipas" />
+      </div>
+      <h1>CYGNUS-X1 SOLAR OBSERVATORY</h1>
+    </header>
+
+    <!-- MENIU -->
+
+    <nav class="navbar">
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Pagrindinis puslapis</a>
+        <a href="apie.html">Apie projektą</a>
+        <a href="mokomoji-medziaga.html">Mokomoji medžiaga</a>
+        <a href="tiesiogine-transliacija.html"
+          >Tiesioginė Saulės transliacija</a
+        >
+        <a href="stebejimu-salygos.html">Stebėjimų sąlygos</a>
+        <a href="produktai.html">Produktų užsakymai</a>
+        <a href="galerija.html">Galerija</a>
+      </div>
+    </nav>
+
+    <!-- TURINYS -->
+
+    <section class="product-section">
+      <h2>Produktų užsakymai</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="img/kalendorius.jpg" alt="Saulės kalendorius" />
+          <h3>2026 m. Saulės kalendorius</h3>
+          <p>
+            12 mėnesių – 12 autentiškų Saulės nuotraukų iš tavo observatorijos
+            archyvo.
+          </p>
+          <p class="price">€14.99</p>
+          <a
+            href="https://buymeacoffee.com/tavopaskyra"
+            target="_blank"
+            class="btn"
+            >Užsakyti</a
+          >
+        </div>
+
+        <div class="product-card">
+          <img src="img/nuotrauka.jpg" alt="Atspausdinta nuotrauka" />
+          <h3>Atspausdinta Saulės nuotrauka</h3>
+          <p>Aukštos kokybės A4 formato spausdinys, pasirinktinė data.</p>
+          <p class="price">€9.99</p>
+          <a href="mailto:ailto:andrius.zig@gmail.com" class="btn"
+            >Užsakyti el. paštu</a
+          >
+        </div>
+
+        <div class="product-card">
+          <img src="img/plakatas.jpg" alt="Edukacinis plakatas" />
+          <h3>Saulės struktūros plakatas</h3>
+          <p>Grafinis plakatas su Saulės sluoksniais ir jų paaiškinimais.</p>
+          <p class="price">€7.50</p>
+          <a
+            href="https://buymeacoffee.com/tavopaskyra"
+            target="_blank"
+            class="btn"
+            >Užsakyti</a
+          >
+        </div>
+
+        <div class="product-card">
+          <img src="img/edukacija.jpg" alt="Saulės stebėjimo edukacija" />
+          <h3>Saulės stebėjimo edukacija</h3>
+          <p>
+            Gyvai arba nuotoliniu būdu vedama edukacinė sesija apie Saulę, jos
+            stebėjimą teleskopu bei įdomiausius faktus apie mūsų žvaigždę.
+          </p>
+          <p class="price">Kaina sutartinė</p>
+          <a href="mailto:andrius.zig@gmail.com" class="btn"
+            >Užsakyti el. paštu</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- dėk savo nuotraukas į img aplanką.
+Pakeisk nuorodas ir tekstus (jei nori kitų produktų).
+Galime vėliau pridėti kontaktinę formą, jei nori užsakymų be trečiųjų šalių platformų.
+Kai įsidėsi, parašyk – galim dar pridėti animaciją, filtravimo funkciją ar iššokantį langą su informacija 
+
+Ką dar padaryti:
+Įkelk paveikslėlį edukacija.jpg į img aplanką. Jei jo dar neturi, gali panaudoti laikiną iš interneto, pavyzdžiui:
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Sun_with_prominence.jpg/640px-Sun_with_prominence.jpg" alt="Saulės stebėjimo edukacija">
+Jei nori, kad mygtukas veiktų (pvz., vestų į kontaktų formą arba užklausą), gali jį pakeisti į nuorodą:
+<a href="kontaktai.html" class="order-button">Užsakyti</a>
+Jei norėsi, galime šiam produktui sukurti atskirą puslapį su detalesne informacija.
+Pasiruošus – galime kurti ir interaktyvų užsakymo formos modulį! 
+🔭 Ką gali siūlyti šiame puslapyje?
+
+1. Saulės kalendorius
+Dienų kalendorius su tavo teleskopu darytomis Saulės nuotraukomis.
+Galėtų būti PDF formatu arba spausdinamas.
+2. Atspausdintos nuotraukos
+Didelės raiškos Saulės nuotraukos ant popieriaus, drobės ar plakatų.
+Galimybė pasirinkti iš kelių datų.
+3. Edukaciniai plakatai
+Saulės dėmių ciklas, Saulės struktūra, spektro plakatai.
+4. Personalizuoti produktai
+Su tavo Saulės nuotraukomis – puodeliai, marškinėliai, magnetukai, atvirukai.
+5. Užsakomas archyvas
+Asmeniškai parinktos nuotraukos konkrečiai datai (pvz., gimtadieniui, progai).-->
+
+    <footer>
+      <p>&copy; 2025 CYGNUS-X1 SOLAR OBSERVATORY</p>
+    </footer>
+
+    <script>
+      // Hamburger meniu
+      const menuToggle = document.getElementById("menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+
+      // Blokuoti dešinį pelės mygtuką ant paveikslėlių
+      document.addEventListener("contextmenu", (event) => {
+        if (event.target.tagName === "IMG") {
+          event.preventDefault();
+        }
+      });
+    </script>
+    <div
+      id="cookie-banner"
+      style="
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #222;
+        color: #fff;
+        padding: 15px;
+        font-size: 14px;
+        z-index: 9999;
+        text-align: center;
+      "
+    >
+      Šioje svetainėje naudojami slapukai, kad būtų užtikrintas tinkamas
+      svetainės veikimas ir analizuojamas lankytojų srautas.
+      <a href="#" style="color: #aaf; text-decoration: underline"
+        >Sužinoti daugiau</a
+      >.
+      <button
+        onclick="acceptCookies()"
+        style="
+          margin-left: 15px;
+          background: #4caf50;
+          color: white;
+          border: none;
+          padding: 5px 10px;
+          cursor: pointer;
+        "
+      >
+        Sutinku
+      </button>
+    </div>
+
+    <script>
+      function acceptCookies() {
+        localStorage.setItem("cookiesAccepted", "true");
+        document.getElementById("cookie-banner").style.display = "none";
+      }
+
+      window.onload = function () {
+        if (!localStorage.getItem("cookiesAccepted")) {
+          document.getElementById("cookie-banner").style.display = "block";
+        }
+      };
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const banner = document.getElementById("cookie-banner");
+        const modal = document.getElementById("cookie-modal");
+
+        if (!localStorage.getItem("cookiesAccepted")) {
+          banner.style.display = "block";
+        }
+
+        document.getElementById("accept-all").onclick = function () {
+          localStorage.setItem("cookiesAccepted", "all");
+          banner.style.display = "none";
+          // Čia paleistum pvz. Google Analytics
+        };
+
+        document.getElementById("customize").onclick = function () {
+          modal.classList.remove("hidden");
+        };
+
+        document.getElementById("cookie-form").onsubmit = function (e) {
+          e.preventDefault();
+          const analytics = e.target.analytics.checked;
+          localStorage.setItem(
+            "cookiesAccepted",
+            analytics ? "custom-all" : "necessary-only"
+          );
+          modal.classList.add("hidden");
+          banner.style.display = "none";
+          // Jei analytics = true, paleistum pvz. Google Analytics čia
+        };
+      });
+    </script>
+
+    <div id="cookie-banner" class="cookie-banner">
+      <p>
+        Šioje svetainėje naudojami slapukai, kad pagerintume Jūsų naršymo
+        patirtį. Galite pasirinkti, kokius slapukus leisti. Išsamesnė
+        informacija –
+        <a href="privatumo-politika.html" target="_blank"
+          >privatumo politikoje</a
+        >.
+      </p>
+      <div class="cookie-buttons">
+        <button id="accept-all">Leisti visus</button>
+        <button id="customize">Pasirinkti</button>
+      </div>
+    </div>
+
+    <div id="cookie-modal" class="cookie-modal hidden">
+      <h2>Pasirinkite slapukus</h2>
+      <form id="cookie-form">
+        <label>
+          <input type="checkbox" name="necessary" checked disabled />
+          Būtini slapukai (privalomi) </label
+        ><br />
+        <label>
+          <input type="checkbox" name="analytics" />
+          Statistiniai slapukai (pvz., Google Analytics) </label
+        ><br />
+        <button type="submit">Išsaugoti pasirinkimus</button>
+      </form>
+    </div>
+  </body>
+</html>

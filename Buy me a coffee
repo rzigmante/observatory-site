@@ -1,0 +1,15 @@
+✅ 1. Prisijunk prie Buy Me a Coffee ir susikurk paskyrą, jei dar neturi.
+✅ 2. Eik į:
+Dashboard → Widgets → Button → Floating button
+(Susidaryk norimą dizainą ir pasirink „position: bottom right“.)
+✅ 3. Nukopijuok sugeneruotą <script> kodą.
+Panašiai atrodys taip:
+
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="tavo_vardas" data-description="Support me on Buy me a coffee!" data-message="Ačiū, kad palaikote mano projektą!" data-color="#FFDD00" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+Pakeisk data-id="tavo_vardas" savo tikru „Buy Me a Coffee“ vartotojo vardu.
+✅ 4. Įdėk šį <script> prieš pat </body> tagą bet kuriame arba visuose puslapiuose, kur nori, kad mygtukas būtų matomas (pvz., apie.html, index.html ir pan.):
+<!-- Buy Me a Coffee floating button -->
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="tavo_vardas" data-description="Support me on Buy me a coffee!" data-message="Ačiū, kad palaikote mano projektą!" data-color="#FFDD00" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+💡 Jei nori, galiu šį kodą dar šiek tiek paredaguoti pagal tavo dizaino norus (spalva, pozicija, žinutė).
+
+Pasakyk, kai įsidėsi – galiu padėti patikrinti, ar veikia teisingai.

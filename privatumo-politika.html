@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privatumo politika</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      main {
+        max-width: 800px;
+        margin: 4rem auto;
+        padding: 0 1rem;
+        font-family: sans-serif;
+        line-height: 1.6;
+      }
+      h1,
+      h2 {
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Privatumo politika</h1>
+      <p>Paskutinį kartą atnaujinta: 2025-07-29</p>
+
+      <h2>1. Kas mes esame</h2>
+      <p>
+        Ši svetainė priklauso asmeniniam projektui
+        <strong>CYGNUS-X1 SOLAR OBSERVATORY</strong>. Puslapis skirtas Saulės
+        nuotraukų viešinimui ir mokslo populiarinimui.
+      </p>
+
+      <h2>2. Kokius duomenis renkame</h2>
+      <ul>
+        <li>Būtini slapukai, reikalingi tinklalapio veikimui.</li>
+        <li>
+          Statistiniai duomenys apie svetainės lankomumą (jei sutinkate naudoti
+          „Google Analytics“).
+        </li>
+      </ul>
+
+      <h2>3. Slapukai</h2>
+      <p>
+        Naudojame slapukus tam, kad pagerintume jūsų naršymo patirtį. Galite
+        pasirinkti, kokius slapukus leisti. Be jūsų sutikimo nebūtini slapukai
+        nebus aktyvuojami.
+      </p>
+
+      <h2>4. Trečiųjų šalių įrankiai</h2>
+      <p>
+        Jeigu sutiksite, gali būti naudojamas „Google Analytics“ – įrankis,
+        padedantis suprasti, kaip vartotojai naudojasi svetaine. Šie duomenys
+        yra anonimiški.
+      </p>
+
+      <h2>5. Jūsų teisės</h2>
+      <p>
+        Pagal ES Bendrąjį duomenų apsaugos reglamentą (GDPR) jūs turite teisę:
+      </p>
+      <ul>
+        <li>Gauti informaciją apie tai, kokie duomenys renkami</li>
+        <li>Paprašyti ištrinti jūsų duomenis</li>
+        <li>Atsisakyti nebūtinų slapukų</li>
+      </ul>
+
+      <h2>6. Susisiekite</h2>
+      <p>
+        Jei turite klausimų apie privatumo politiką, galite susisiekti el.
+        paštu: <a href="mailto:info@observatory.lt">info@observatory.lt</a>
+      </p>
+    </main>
+    <div
+      id="cookie-banner"
+      style="
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #222;
+        color: #fff;
+        padding: 15px;
+        font-size: 14px;
+        z-index: 9999;
+        text-align: center;
+      "
+    >
+      Šioje svetainėje naudojami slapukai, kad būtų užtikrintas tinkamas
+      svetainės veikimas ir analizuojamas lankytojų srautas.
+      <a href="#" style="color: #aaf; text-decoration: underline"
+        >Sužinoti daugiau</a
+      >.
+      <button
+        onclick="acceptCookies()"
+        style="
+          margin-left: 15px;
+          background: #4caf50;
+          color: white;
+          border: none;
+          padding: 5px 10px;
+          cursor: pointer;
+        "
+      >
+        Sutinku
+      </button>
+    </div>
+
+    <script>
+      function acceptCookies() {
+        localStorage.setItem("cookiesAccepted", "true");
+        document.getElementById("cookie-banner").style.display = "none";
+      }
+
+      window.onload = function () {
+        if (!localStorage.getItem("cookiesAccepted")) {
+          document.getElementById("cookie-banner").style.display = "block";
+        }
+      };
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const banner = document.getElementById("cookie-banner");
+        const modal = document.getElementById("cookie-modal");
+
+        if (!localStorage.getItem("cookiesAccepted")) {
+          banner.style.display = "block";
+        }
+
+        document.getElementById("accept-all").onclick = function () {
+          localStorage.setItem("cookiesAccepted", "all");
+          banner.style.display = "none";
+          // Čia paleistum pvz. Google Analytics
+        };
+
+        document.getElementById("customize").onclick = function () {
+          modal.classList.remove("hidden");
+        };
+
+        document.getElementById("cookie-form").onsubmit = function (e) {
+          e.preventDefault();
+          const analytics = e.target.analytics.checked;
+          localStorage.setItem(
+            "cookiesAccepted",
+            analytics ? "custom-all" : "necessary-only"
+          );
+          modal.classList.add("hidden");
+          banner.style.display = "none";
+          // Jei analytics = true, paleistum pvz. Google Analytics čia
+        };
+      });
+    </script>
+
+    <div id="cookie-banner" class="cookie-banner">
+      <p>
+        Šioje svetainėje naudojami slapukai, kad pagerintume Jūsų naršymo
+        patirtį. Galite pasirinkti, kokius slapukus leisti. Išsamesnė
+        informacija –
+        <a href="privatumo-politika.html" target="_blank"
+          >privatumo politikoje</a
+        >.
+      </p>
+      <div class="cookie-buttons">
+        <button id="accept-all">Leisti visus</button>
+        <button id="customize">Pasirinkti</button>
+      </div>
+    </div>
+
+    <div id="cookie-modal" class="cookie-modal hidden">
+      <h2>Pasirinkite slapukus</h2>
+      <form id="cookie-form">
+        <label>
+          <input type="checkbox" name="necessary" checked disabled />
+          Būtini slapukai (privalomi) </label
+        ><br />
+        <label>
+          <input type="checkbox" name="analytics" />
+          Statistiniai slapukai (pvz., Google Analytics) </label
+        ><br />
+        <button type="submit">Išsaugoti pasirinkimus</button>
+      </form>
+    </div>
+  </body>
+</html>

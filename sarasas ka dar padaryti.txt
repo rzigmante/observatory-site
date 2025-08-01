@@ -1,0 +1,42 @@
+📤 8. Užregistruok savo svetainę Google Search Console
+Kai puslapis bus internete:
+
+nueik į Google Search Console
+užregistruok savo domeną
+įkelk sitemap.xml
+stebėk, kaip tavo svetainė indeksuojama.
+
+❗Trumpai: jeigu tavo puslapis kol kas tik tavo kompiuteryje, paieškos sistemos jo dar nemato. Reikia jį:
+įkelti į serverį (pvz., GitHub Pages, Netlify, Vercel ar mokamą hostingą),
+tuomet galvoti apie SEO.
+Jei nori – galėčiau tau padėti sukurti SEO paruoštą <head> bloką tavo puslapiams ✍️
+Ar norėtum?
+
+apie sitemap: 
+
+Kadangi tavo svetainė dar yra tik tavo kompiuteryje, bet jau turi kelių puslapių struktūrą, galime sukurti sitemap.xml failą,
+kuris atitiktų dabartinį tavo projektą. Kai vėliau įkelsi puslapį į internetą (pvz., su domenu kaip https://cygnus-x1-solar.com), šį failą tereikės įkelti į svetainės šaknį.
+
+Ką matysi Google Search Console:
+Kokie paieškos žodžiai (query) pritraukė lankytojus į tavo svetainę.
+Kiek kartų tavo puslapis buvo rodomas Google paieškoje (impressions).
+Kiek žmonių paspaudė ant tavo puslapio (clicks).
+Vidutinę tavo poziciją paieškos rezultatuose.
+Kuriuos puslapius labiausiai matė / paspaudė.
+Ar yra klaidų svetainėje (pvz., neveikiančių nuorodų ar mobilumo problemų).
+✅ Puiku optimizavimui ir supratimui, kaip tave randa per Google.
+
+Išjungti „drag & drop“ vaizdų tempimą:
+Pridėk prie <img> tago:
+<img src="tavo-nuotrauka.jpg" draggable="false">
+
+💧 2. Watermark (vandens ženklas)
+
+✅ Geriausia apsauga nuo kopijavimo:
+Ant kiekvienos nuotraukos uždėk pusiau permatomą logotipą ar užrašą, pvz.:
+CYGNUS-X1 SOLAR OBSERVATORY
+arba tavo svetainės adresą observatory.lt
+Naudok nemaišantį, bet matomą vietą (pvz. kampą arba skaidrų užrašą per vidurį).
+Galima daryti rankiniu būdu programose kaip Photoshop, GIMP, Canva arba automatiškai per:
+https://www.watermarkly.com
+https://www.uMarkOnline.com

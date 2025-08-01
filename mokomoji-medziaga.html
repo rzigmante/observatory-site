@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYGNUS-X1 SOLAR OBSERVATORY - Saulės vaizdai ir edukacija</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta
+      name="description"
+      content="CYGNUS-X1 Solar Observatory – Saulės stebėjimo nuotraukos, edukacinė medžiaga ir tiesioginės transliacijos iš NASA ir ESA."
+    />
+    <meta
+      name="keywords"
+      content="Saulė, observatorija, saulės nuotraukos, saulės dėmės, tiesioginė transliacija, edukacija, NASA, SOHO, astronomija"
+    />
+    <meta name="author" content="CYGNUS-X1 Solar Observatory" />
+  </head>
+  <!-- Google Analytics tag (gtag.js) -->
+  <script>
+    function loadGoogleAnalytics() {
+      const script = document.createElement("script");
+      script.setAttribute("async", "");
+      script.setAttribute(
+        "src",
+        "https://www.googletagmanager.com/gtag/js?id=G-HPQ9K0XF5M"
+      );
+      document.head.appendChild(script);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", "G-HPQ9K0XF5M");
+    }
+
+    // Patikrina, ar naudotojas sutiko su statistiniais slapukais
+    const statsConsent = localStorage.getItem("cookieConsentStatistics");
+    if (statsConsent === "true") {
+      loadGoogleAnalytics();
+    }
+  </script>
+
+  <body>
+    <!-- LOGOTIPAS -->
+    <header>
+      <div class="logo">
+        <img src="Cygnus-X1.jpg" alt="Logotipas" />
+      </div>
+      <h1>CYGNUS-X1 SOLAR OBSERVATORY</h1>
+    </header>
+
+    <!-- MENIU -->
+
+    <nav class="navbar">
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Pagrindinis puslapis</a>
+        <a href="apie.html">Apie projektą</a>
+        <a href="mokomoji-medziaga.html">Mokomoji medžiaga</a>
+        <a href="tiesiogine-transliacija.html"
+          >Tiesioginė Saulės transliacija</a
+        >
+        <a href="stebejimu-salygos.html">Stebėjimų sąlygos</a>
+        <a href="produktai.html">Produktų užsakymai</a>
+        <a href="galerija.html">Galerija</a>
+      </div>
+    </nav>
+
+    <!-- TURINYS -->
+    <main class="content">
+      <h1 class="section-title">Mokomoji medžiaga</h1>
+      <div class="topics-grid">
+        <div class="topic-card">
+          <a href="tema1.html">
+            <img src="img/saules_demes_thumb.jpg" alt="Saulės dėmės" />
+            <h2>Kas yra Saulės dėmės?</h2>
+          </a>
+          <p>
+            Sužinokite, kodėl Saulės paviršiuje atsiranda tamsios dėmės, kaip
+            jos veikia Saulės aktyvumą ir ką galima pamatyti per teleskopą.
+          </p>
+        </div>
+
+        <div class="topic-card">
+          <a href="tema2.html">
+            <img src="img/halfa_thumb.jpg" alt="H-alpha stebėjimas" />
+            <h2>H-alfa filtrai: ką matome?</h2>
+          </a>
+          <p>
+            Apie specialius filtrus, leidžiančius matyti protuberantus, plazmos
+            bangas ir kitus reiškinius Saulės chromosferoje.
+          </p>
+        </div>
+
+        <!-- Daugiau kortelių galima pridėti čia -->
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 CYGNUS-X1 SOLAR OBSERVATORY</p>
+    </footer>
+
+    <
+    <script>
+      // Hamburger meniu
+      const menuToggle = document.getElementById("menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+
+      // Blokuoti dešinį pelės mygtuką ant paveikslėlių
+      document.addEventListener("contextmenu", (event) => {
+        if (event.target.tagName === "IMG") {
+          event.preventDefault();
+        }
+      });
+    </script>
+    <div
+      id="cookie-banner"
+      style="
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #222;
+        color: #fff;
+        padding: 15px;
+        font-size: 14px;
+        z-index: 9999;
+        text-align: center;
+      "
+    >
+      Šioje svetainėje naudojami slapukai, kad būtų užtikrintas tinkamas
+      svetainės veikimas ir analizuojamas lankytojų srautas.
+      <a href="#" style="color: #aaf; text-decoration: underline"
+        >Sužinoti daugiau</a
+      >.
+      <button
+        onclick="acceptCookies()"
+        style="
+          margin-left: 15px;
+          background: #4caf50;
+          color: white;
+          border: none;
+          padding: 5px 10px;
+          cursor: pointer;
+        "
+      >
+        Sutinku
+      </button>
+    </div>
+
+    <script>
+      function acceptCookies() {
+        localStorage.setItem("cookiesAccepted", "true");
+        document.getElementById("cookie-banner").style.display = "none";
+      }
+
+      window.onload = function () {
+        if (!localStorage.getItem("cookiesAccepted")) {
+          document.getElementById("cookie-banner").style.display = "block";
+        }
+      };
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const banner = document.getElementById("cookie-banner");
+        const modal = document.getElementById("cookie-modal");
+
+        if (!localStorage.getItem("cookiesAccepted")) {
+          banner.style.display = "block";
+        }
+
+        document.getElementById("accept-all").onclick = function () {
+          localStorage.setItem("cookiesAccepted", "all");
+          banner.style.display = "none";
+          // Čia paleistum pvz. Google Analytics
+        };
+
+        document.getElementById("customize").onclick = function () {
+          modal.classList.remove("hidden");
+        };
+
+        document.getElementById("cookie-form").onsubmit = function (e) {
+          e.preventDefault();
+          const analytics = e.target.analytics.checked;
+          localStorage.setItem(
+            "cookiesAccepted",
+            analytics ? "custom-all" : "necessary-only"
+          );
+          modal.classList.add("hidden");
+          banner.style.display = "none";
+          // Jei analytics = true, paleistum pvz. Google Analytics čia
+        };
+      });
+    </script>
+
+    <div id="cookie-banner" class="cookie-banner">
+      <p>
+        Šioje svetainėje naudojami slapukai, kad pagerintume Jūsų naršymo
+        patirtį. Galite pasirinkti, kokius slapukus leisti. Išsamesnė
+        informacija –
+        <a href="privatumo-politika.html" target="_blank"
+          >privatumo politikoje</a
+        >.
+      </p>
+      <div class="cookie-buttons">
+        <button id="accept-all">Leisti visus</button>
+        <button id="customize">Pasirinkti</button>
+      </div>
+    </div>
+
+    <div id="cookie-modal" class="cookie-modal hidden">
+      <h2>Pasirinkite slapukus</h2>
+      <form id="cookie-form">
+        <label>
+          <input type="checkbox" name="necessary" checked disabled />
+          Būtini slapukai (privalomi) </label
+        ><br />
+        <label>
+          <input type="checkbox" name="analytics" />
+          Statistiniai slapukai (pvz., Google Analytics) </label
+        ><br />
+        <button type="submit">Išsaugoti pasirinkimus</button>
+      </form>
+    </div>
+  </body>
+</html>
+
+<!-- Ką dar gali pridėti vėliau:
+
+Download mygtuką PDF versijai.
+Galeriją su tavo Saulės dėmių nuotraukomis.
+Nuorodą į tiesioginę transliaciją, kur tuo metu galbūt matyti dėmės realiu laiku.
+Kai būsi pasiruošusi – galime kartu kurti ir kitus teminius puslapius, ar net papildyti šį su interaktyviu žemėlapiu, laiko juosta ar net mokomuoju testu! 🌞
+
+Pasakyk, jei nori tai iš karto tęsti ar pridėti mygtuką „Atgal į mokomąją medžiagą“.
+Ką reikia padaryti:
+Atsisiųsk norimas nuotraukas (pvz., iš savo teleskopo, NASA, ESA, arba patikimų šaltinių su CC licencija).
+Įkelk jas į projekto aplanką, pvz., img/saules_demes_big.jpg.
+Jei failas turi kitą pavadinimą, atitinkamai pakeisk tą pavadinimą HTML kode.
+💡 Patarimas:
+Kad vaizdai būtų optimizuoti:
+
+Rinkis .jpg arba .webp formatą su nedideliu svoriu (iki ~500 KB).
+Jei nuotrauka didelė – naudok sumažintą versiją rodymui, o visą dydį tik po paspaudimo.
+Galima naudoti tokias svetaines kaip NASA Image & Video Library, kur daug turinio leidžiama naudoti su nuoroda.
+Kai įkelsi – galiu padėti ir su galerijos tvarkymu, efektu paspaudus ar net peržiūra „lightbox“ lange. Tiesiog parašyk, ką nori daryti. -->
