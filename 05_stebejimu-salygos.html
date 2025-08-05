@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYGNUS X-1 SOLAR OBSERVATORY - Saulės vaizdai ir edukacija</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta
+      name="description"
+      content="CYGNUS X-1 Solar Observatory – Saulės stebėjimo nuotraukos, edukacinė medžiaga ir tiesioginės transliacijos iš NASA ir ESA."
+    />
+    <meta
+      name="keywords"
+      content="Saulė, observatorija, saulės nuotraukos, saulės dėmės, tiesioginė transliacija, edukacija, NASA, SOHO, astronomija"
+    />
+    <meta name="author" content="CYGNUS-X1 Solar Observatory" />
+    <script src="02_scripts/include.js" defer></script>
+    <script src="02_scripts/cookie.js" defer></script>
+  </head>
+  <body>
+    <div data-include="01_components/header.html"></div>
+    <div data-include="01_components/nav.html"></div>
+    <!-- Čia bus pagrindinis puslapio turinys -->
+
+    <main>
+      c
+      <div class="stream-container">
+        <!-- Windy -->
+        <div class="stream-block">
+          <h2>Windy – Debesuotumas ir matomumas</h2>
+          <p>
+            Interaktyvus žemėlapis su debesuotumo, oro masių ir matomumo
+            prognoze realiuoju laiku.
+          </p>
+          <iframe
+            width="650"
+            height="450"
+            src="https://embed.windy.com/embed2.html?lat=54.6872&lon=25.2797&detailLat=54.6872&detailLon=25.2797&width=650&height=450&zoom=7&level=surface&overlay=clouds&menu=true&message=true&marker=true&calendar=24&pressure=true&type=map&location=coordinates&detail=true&metricWind=default&metricTemp=default&radarRange=-1"
+            frameborder="0"
+          >
+          </iframe>
+        </div>
+
+        <!-- YR per weatherwidget.io -->
+        <div class="stream-block">
+          <h2>YR – Orų prognozė Vilniuje</h2>
+          <p>
+            Norvegijos meteorologijos tarnybos prognozė. Aiškus ir patikimas
+            valdiklis stebėjimų planavimui.
+          </p>
+          <a
+            class="weatherwidget-io"
+            href="https://www.yr.no/en/content/2-593116/meteogram.svg?mode=dark"
+            data-label_1="VILNIUS"
+            data-label_2="Orų prognozė"
+            data-theme="pure"
+            >VILNIUS Orų prognozė</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <div data-include="01_components/footer.html"></div>
+    <div data-include="01_components/cookie.html"></div>
+  </body>
+</html>
