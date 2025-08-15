@@ -40,3 +40,66 @@ Naudok nemaišantį, bet matomą vietą (pvz. kampą arba skaidrų užrašą per
 Galima daryti rankiniu būdu programose kaip Photoshop, GIMP, Canva arba automatiškai per:
 https://www.watermarkly.com
 https://www.uMarkOnline.com
+
+Žinoma, Vasarė! Kadangi tavo svetainė dar yra tik tavo kompiuteryje, bet jau turi kelių puslapių struktūrą, galime sukurti sitemap.xml failą, kuris atitiktų dabartinį tavo projektą. Kai vėliau įkelsi puslapį į internetą (pvz., su domenu kaip https://cygnus-x1-solar.com), šį failą tereikės įkelti į svetainės šaknį.
+🗺️ Štai tavo sitemap.xml šablonas:
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://cygnus-x1-solar.com/index.html</loc>
+    <priority>1.00</priority>
+  </url>
+
+  <url>
+    <loc>https://cygnus-x1-solar.com/tiesiogine_transliacija.html</loc>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
+    <loc>https://cygnus-x1-solar.com/apie.html</loc>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://cygnus-x1-solar.com/mokomiji-medziaga.html</loc>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://cygnus-x1-solar.com/mokslas/saules-demes.html</loc>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://cygnus-x1-solar.com/produktai.html</loc>
+    <priority>0.70</priority>
+  </url>
+
+</urlset>
+🔧 Ką reikia padaryti:
+Išsaugok šį tekstą kaip sitemap.xml
+Kai kelsi savo svetainę į serverį, šį failą įdėk į šaknies katalogą (tą patį, kur yra index.html)
+Kai puslapis bus viešas, pateik šį failą Google Search Console ar kitoms paieškos sistemoms.
+
+NUOTRAUKŲ DYDŽIAI:
+Taip, geriausia pasiruošti du atskirus variantus kiekvienai nuotraukai – mažą („thumb“) ir didelę („full“) versiją.
+Tai labai paspartins galerijos krovimą ir sumažins duomenų kiekį, kurį vartotojas turi atsisiųsti.
+Kodėl verta turėti dvi versijas
+thumbs/ – mažos, greitai užkraunamos nuotraukos, rodomos galerijos tinklelyje.
+Pvz., 400–600 px pločio, failas ~50–150 KB.
+full/ – didelės, aukštos raiškos nuotraukos, kurios rodomos tik paspaudus ant mažosios versijos (lightbox).
+Pvz., 1500–2500 px pločio, failas gali būti 500 KB–1 MB (jei norisi detalių).
+
+GALERIJOS PYTHON:
+Paruošiau tau pilną Python skriptą, kuris:
+Paims visus .jpg, .jpeg, .png failus iš tavo nurodyto aplanko.
+Nukopijuos originalus į full/ (jei jie jau ne ten).
+Sukurs sumažintas versijas (thumbs/) tokiu pačiu pavadinimu.
+Sugeneruos HTML galerijos kodą (visus <div class="gallery-item">...</div> blokus) ir įrašys į gallery_snippet.html, kad galėtum nukopijuoti į savo 03_galerija.html.
+
+Image formats like WebP and AVIF often provide better compression than PNG or JPEG, which means faster downloads and less data consumption.
+
+Jei nori, galiu tau dar optimizuoti galerijos paveikslėlius su loading="lazy", kad „PageSpeed“ duotų papildomą pliusą.
+
+Jei nori, aš galiu tau dabar paimti tavo gallery.css ir išskirstyti jį į „kritinį“ ir „vėliau užkraunamą“, kad būtų maksimaliai greitas užkrovimas.

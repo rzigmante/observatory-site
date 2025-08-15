@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Galerija su Lightbox</title>
+    <style>
+      /* Stiliai */
+      body {
+        background-color: #111;
+        color: white;
+        font-family: sans-serif;
+        margin: 0;
+        padding: 20px;
+      }
+      h1 {
+        text-align: center;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 30px;
+      }
+      .gallery img {
+        width: 100%;
+        height: auto;
+        border: 2px solid #333;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .gallery img:hover {
+        transform: scale(1.03);
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.9);
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+        border: 2px solid white;
+        border-radius: 8px;
+      }
+      .lightbox .caption {
+        margin-top: 12px;
+        color: #ccc;
+        font-size: 16px;
+      }
+      .lightbox .nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 40px;
+        color: white;
+        cursor: pointer;
+        padding: 10px;
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+        user-select: none;
+      }
+      .lightbox .prev {
+        left: 20px;
+      }
+      .lightbox .next {
+        right: 20px;
+      }
+      .lightbox .close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 30px;
+        color: white;
+        cursor: pointer;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Galerija su Lightbox</h1>
+
+    <div class="gallery">
+      <img
+        class="thumb"
+        src="thumbs/mountains.jpg"
+        data-full="full/mountains.jpg"
+        data-caption="Kalnai"
+        alt="Kalnai"
+      />
+      <img
+        class="thumb"
+        src="thumbs/lake.jpg"
+        data-full="full/lake.jpg"
+        data-caption="Ežeras"
+        alt="Ežeras"
+      />
+      <img
+        class="thumb"
+        src="thumbs/forest.jpg"
+        data-full="full/forest.jpg"
+        data-caption="Miškas"
+        alt="Miškas"
+      />
+      <img
+        class="thumb"
+        src="thumbs/beach.jpg"
+        data-full="full/beach.jpg"
+        data-caption="Paplūdimys"
+        alt="Paplūdimys"
+      />
+    </div>
+
+    <div class="lightbox" id="lightbox">
+      <span class="close" onclick="closeLightbox()">&times;</span>
+      <span class="nav prev" id="prev">&#10094;</span>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="caption" id="caption"></div>
+      <span class="nav next" id="next">&#10095;</span>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const modal = document.getElementById("lightbox");
+        const modalImg = document.getElementById("lightbox-img");
+        const captionText = document.getElementById("caption");
+        const closeBtn = modal.querySelector(".close");
+        const prevBtn = document.getElementById("prev");
+        const nextBtn = document.getElementById("next");
+
+        const thumbs = document.querySelectorAll(".gallery img.thumb");
+        console.log("Radome nuotraukų:", thumbs.length);
+        let currentIndex = 0;
+
+        function showModal(index) {
+          const img = thumbs[index];
+          modal.style.display = "flex";
+          modalImg.src = img.dataset.full;
+          modalImg.alt = img.alt || img.dataset.caption || "Nuotrauka";
+          captionText.textContent = img.dataset.caption;
+          currentIndex = index;
+        }
+
+        thumbs.forEach((thumb, index) => {
+          thumb.addEventListener("click", () => showModal(index));
+        });
+
+        closeBtn.addEventListener("click", () => {
+          modal.style.display = "none";
+        });
+
+        prevBtn.addEventListener("click", () => {
+          currentIndex =
+            currentIndex === 0 ? thumbs.length - 1 : currentIndex - 1;
+          showModal(currentIndex);
+        });
+
+        nextBtn.addEventListener("click", () => {
+          currentIndex =
+            currentIndex === thumbs.length - 1 ? 0 : currentIndex + 1;
+          showModal(currentIndex);
+        });
+
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            modal.style.display = "none";
+          }
+        });
+      });
+
+      function closeLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+      }
+    </script>
+  </body>
+</html>

@@ -1,3 +1,5 @@
+console.log("Slapukų kodas užkrautas!");
+
 function initCookieConsent() {
   const banner = document.getElementById("cookie-banner");
   const modal = document.getElementById("cookie-modal");
@@ -5,29 +7,37 @@ function initCookieConsent() {
   const customizeBtn = document.getElementById("customize");
   const form = document.getElementById("cookie-form");
 
-  const savedConsent = localStorage.getItem("cookie-consent");
+  // Tikriname, ar vartotojas jau pasirinko
+  const consentGiven = localStorage.getItem("cookieConsentGiven");
+  const analyticsEnabled =
+    localStorage.getItem("cookieConsentStatistics") === "true";
 
-  if (!savedConsent && banner) {
+  if (!consentGiven && banner) {
     banner.style.display = "block";
   }
 
+  // Pasirinkimas "Sutinku su visku"
   acceptAllBtn?.addEventListener("click", () => {
-    localStorage.setItem("cookie-consent", "accepted");
+    localStorage.setItem("cookieConsentGiven", "true");
+    localStorage.setItem("cookieConsentStatistics", "true");
     banner.style.display = "none";
     loadGoogleAnalytics();
   });
 
+  // Pasirinkimas "Pasirinkti nustatymus"
   customizeBtn?.addEventListener("click", () => {
     modal.classList.remove("hidden");
   });
 
+  // Formos pateikimas
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
     const analyticsCheckbox = form.elements["analytics"];
-    const accepted = analyticsCheckbox.checked;
+    const accepted = analyticsCheckbox?.checked || false;
 
-    localStorage.setItem("cookie-consent", "custom");
-    localStorage.setItem("analytics-enabled", accepted ? "yes" : "no");
+    localStorage.setItem("cookieConsentGiven", "true");
+    localStorage.setItem("cookieConsentStatistics", accepted.toString());
+
     modal.classList.add("hidden");
     banner.style.display = "none";
 
@@ -36,13 +46,12 @@ function initCookieConsent() {
     }
   });
 
-  if (
-    localStorage.getItem("cookie-consent") &&
-    localStorage.getItem("analytics-enabled") === "yes"
-  ) {
+  // Jei jau yra sutikimas ir įjungta statistika – įkeliame GA
+  if (consentGiven === "true" && analyticsEnabled) {
     loadGoogleAnalytics();
   }
 
+  // Google Analytics įkėlimo funkcija
   function loadGoogleAnalytics() {
     if (!window.ga) {
       (function (i, s, o, g, r, a, m) {
@@ -66,8 +75,10 @@ function initCookieConsent() {
         "ga"
       );
 
-      ga("create", "G-HPQ9K0XF5M", "auto"); // <- įrašyk savo tikrą GA ID
+      ga("create", "G-HPQ9K0XF5M", "auto"); // ← pakeisk savo GA ID
       ga("send", "pageview");
     }
   }
 }
+
+initCookieConsent();

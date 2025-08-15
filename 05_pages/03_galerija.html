@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYGNUS X-1 SOLAR OBSERVATORY - Saulės vaizdai ir edukacija</title>
+
+    <style>
+      /* Galerijos išdėstymas */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 30px;
+      }
+      .gallery img {
+        width: 100%;
+        height: auto;
+        border: 2px solid #333;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .gallery img:hover {
+        transform: scale(1.03);
+      }
+
+      /* Lightbox langas */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.9);
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+        border: 2px solid white;
+        border-radius: 8px;
+      }
+      .lightbox .caption {
+        margin-top: 12px;
+        color: #ccc;
+        font-size: 16px;
+      }
+      .lightbox .nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 40px;
+        color: white;
+        cursor: pointer;
+        padding: 10px;
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+        user-select: none;
+      }
+      .lightbox .prev {
+        left: 20px;
+      }
+      .lightbox .next {
+        right: 20px;
+      }
+      .lightbox .close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 30px;
+        color: white;
+        cursor: pointer;
+      }
+    </style>
+
+    <!-- Išoriniai CSS neblokuojantys -->
+    <link
+      rel="stylesheet"
+      href="../00_style/style.css"
+      media="print"
+      onload="this.media='all'"
+    />
+    <link
+      rel="stylesheet"
+      href="../00_style/gallery.css"
+      media="print"
+      onload="this.media='all'"
+    />
+
+    <meta
+      name="description"
+      content="CYGNUS-X1 Solar Observatory – Saulės stebėjimo nuotraukos, edukacinė medžiaga ir tiesioginės transliacijos iš NASA ir ESA."
+    />
+    <meta
+      name="keywords"
+      content="Saulė, observatorija, saulės nuotraukos, saulės dėmės, tiesioginė transliacija, edukacija, NASA, SOHO, astronomija"
+    />
+    <meta name="author" content="CYGNUS-X1 Solar Observatory" />
+
+    <!-- JavaScript su defer -->
+    <script src="../02_scripts/include.js" defer></script>
+    <script src="../02_scripts/cookie.js" defer></script>
+  </head>
+
+  <body>
+    <div data-include="../01_components/header.html"></div>
+    <div data-include="../01_components/nav.html"></div>
+
+    <!-- TURINYS -->
+    <h1>Saulės nuotraukų galerija</h1>
+
+    <div class="gallery">
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/sun-2025-03-14.jpg"
+        data-full="/04_nuotraukos/full/sun-2025-03-14.jpg"
+        data-caption="Saulė – 2025-03-14"
+        alt="Saulė – 2025-03-14"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/01.jpg"
+        data-full="/04_nuotraukos/full/01.jpg"
+        data-caption="Saulė – 2025-08-01"
+        alt="Saulė – 2025-08-01"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/02.jpg"
+        data-full="/03_nuotraukos/full/02.jpg"
+        data-caption="Saulė – 2025-08-02"
+        alt="Saulė – 2025-08-02"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/03.jpg"
+        data-full="/03_nuotraukos/full/03.jpg"
+        data-caption="Saulė – 2025-08-03"
+        alt="Saulė – 2025-08-03"
+      /><img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/04.jpg"
+        data-full="/03_nuotraukos/full/04.jpg"
+        data-caption="Saulė – 2025-08-04"
+        alt="Saulė – 2025-08-04"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/05.jpg"
+        data-full="/03_nuotraukos/full/05.jpg"
+        data-caption="Saulė – 2025-08-05"
+        alt="Saulė – 2025-08-05"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/06.jpg"
+        data-full="/03_nuotraukos/full/06.jpg"
+        data-caption="Saulė – 2025-08-06"
+        alt="Saulė – 2025-08-06"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/07.jpg"
+        data-full="/03_nuotraukos/full/07.jpg"
+        data-caption="Saulė – 2025-08-07"
+        alt="Saulė – 2025-08-07"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/08.jpg"
+        data-full="/03_nuotraukos/full/08.jpg"
+        data-caption="Saulė – 2025-08-08"
+        alt="Saulė – 2025-08-08"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/09.jpg"
+        data-full="/03_nuotraukos/full/09.jpg"
+        data-caption="Saulė – 2025-08-09"
+        alt="Saulė – 2025-08-09"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/10.jpg"
+        data-full="/03_nuotraukos/full/10.jpg"
+        data-caption="Saulė – 2025-08-10"
+        alt="Saulė – 2025-08-10"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/11.jpg"
+        data-full="/03_nuotraukos/full/11.jpg"
+        data-caption="Saulė – 2025-08-11"
+        alt="Saulė – 2025-08-11"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/12.jpg"
+        data-full="/03_nuotraukos/full/12.jpg"
+        data-caption="Saulė – 2025-08-12"
+        alt="Saulė – 2025-08-12"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/13.jpg"
+        data-full="/03_nuotraukos/full/13.jpg"
+        data-caption="Saulė – 2025-08-13"
+        alt="Saulė – 2025-08-13"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/14.jpg"
+        data-full="/03_nuotraukos/full/14.jpg"
+        data-caption="Saulė – 2025-08-14"
+        alt="Saulė – 2025-08-14"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/15.jpg"
+        data-full="/03_nuotraukos/full/15.jpg"
+        data-caption="Saulė – 2025-08-15"
+        alt="Saulė – 2025-08-15"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/16.jpg"
+        data-full="/03_nuotraukos/full/16.jpg"
+        data-caption="Saulė – 2025-08-16"
+        alt="Saulė – 2025-08-16"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/17.jpg"
+        data-full="/03_nuotraukos/full/17.jpg"
+        data-caption="Saulė – 2025-08-17"
+        alt="Saulė – 2025-08-17"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/18.jpg"
+        data-full="/03_nuotraukos/full/18.jpg"
+        data-caption="Saulė – 2025-08-18"
+        alt="Saulė – 2025-08-18"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/19.jpg"
+        data-full="/03_nuotraukos/full/19.jpg"
+        data-caption="Saulė – 2025-08-19"
+        alt="Saulė – 2025-08-19"
+      />
+      <img
+        class="thumb"
+        src="/04_nuotraukos/thumbs/20.jpg"
+        data-full="/03_nuotraukos/full/20.jpg"
+        data-caption="Saulė – 2025-08-20"
+        alt="Saulė – 2025-08-20"
+      />
+      <!-- Gali tęsti -->
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <span class="close" id="closeBtn">&times;</span>
+      <span class="nav prev" id="prevBtn">&#10094;</span>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="caption" id="caption"></div>
+      <span class="nav next" id="nextBtn">&#10095;</span>
+    </div>
+
+    <script>
+      const thumbs = document.querySelectorAll(".gallery img.thumb");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const caption = document.getElementById("caption");
+      let currentIndex = 0;
+
+      // Atidaryti lightbox paspaudus miniatiūrą
+      thumbs.forEach((thumb, index) => {
+        thumb.addEventListener("click", () => {
+          currentIndex = index;
+          showImage();
+          lightbox.style.display = "flex";
+        });
+      });
+
+      function showImage() {
+        const thumb = thumbs[currentIndex];
+        const fullSrc = thumb.src.replace("/thumbs/", "/full/");
+        lightboxImg.src = fullSrc;
+        caption.textContent = thumb.dataset.caption || "";
+      }
+
+      // Navigacija
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + thumbs.length) % thumbs.length;
+        showImage();
+      });
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % thumbs.length;
+        showImage();
+      });
+
+      // Uždarymas
+      document.getElementById("closeBtn").addEventListener("click", () => {
+        lightbox.style.display = "none";
+      });
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          lightbox.style.display = "none";
+        }
+      });
+
+      // Užsidarymas paspaudus ESC
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") lightbox.style.display = "none";
+      });
+    </script>
+
+    <div data-include="../01_components/footer.html"></div>
+    <div data-include="../01_components/cookie.html"></div>
+  </body>
+</html>
