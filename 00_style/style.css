@@ -200,7 +200,7 @@ nav a {
 .hero {
   text-align: left;
   padding: 60px 80px;
-  background-image: url("../04_nuotraukos/saule-ir-lektuvas.jpg"); /* čia keliame pagrindinę nuotrauką */
+  background-image: url("/04_nuotraukos/saule-ir-lektuvas.jpg"); /* čia keliame pagrindinę nuotrauką */
   background-size: cover;
   background-position: bottom; /* center/top/bottom - nuotraukos pozicija */
 }
