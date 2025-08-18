@@ -12,6 +12,7 @@ function initCookieConsent() {
   const analyticsEnabled =
     localStorage.getItem("cookieConsentStatistics") === "true";
 
+  // Rodome banner tik jei sutikimas dar nebuvo duotas
   if (!consentGiven && banner) {
     banner.style.display = "block";
   }
@@ -20,13 +21,13 @@ function initCookieConsent() {
   acceptAllBtn?.addEventListener("click", () => {
     localStorage.setItem("cookieConsentGiven", "true");
     localStorage.setItem("cookieConsentStatistics", "true");
-    banner.style.display = "none";
+    hideBannerAndModal();
     loadGoogleAnalytics();
   });
 
   // Pasirinkimas "Pasirinkti nustatymus"
   customizeBtn?.addEventListener("click", () => {
-    modal.classList.remove("hidden");
+    modal?.classList.remove("hidden");
   });
 
   // Formos pateikimas
@@ -38,8 +39,7 @@ function initCookieConsent() {
     localStorage.setItem("cookieConsentGiven", "true");
     localStorage.setItem("cookieConsentStatistics", accepted.toString());
 
-    modal.classList.add("hidden");
-    banner.style.display = "none";
+    hideBannerAndModal();
 
     if (accepted) {
       loadGoogleAnalytics();
@@ -49,6 +49,12 @@ function initCookieConsent() {
   // Jei jau yra sutikimas ir įjungta statistika – įkeliame GA
   if (consentGiven === "true" && analyticsEnabled) {
     loadGoogleAnalytics();
+  }
+
+  // Funkcija banner ir modal paslėpimui
+  function hideBannerAndModal() {
+    if (banner) banner.style.display = "none";
+    if (modal) modal.classList.add("hidden");
   }
 
   // Google Analytics įkėlimo funkcija
@@ -81,4 +87,4 @@ function initCookieConsent() {
   }
 }
 
-initCookieConsent();
+// Nebereikia kvietimo čia, nes include.js dabar jau kviečia initCookieConsent po komponentų įkėlimo

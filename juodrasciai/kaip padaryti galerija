@@ -1,0 +1,24 @@
+<section id="galerija">
+  <!-- Naujausios nuotraukos -->
+  <div class="gallery-item"><img src="naujausia1.jpg" alt="" /></div>
+  <div class="gallery-item"><img src="naujausia2.jpg" alt="" /></div>
+  <!-- Senesnės nuotraukos -->
+  <div class="gallery-item"><img src="senesne1.jpg" alt="" /></div>
+  <div class="gallery-item"><img src="senesne2.jpg" alt="" /></div>
+</section>
+
+Visos nuotraukos yra vienoje galerijoje. Lightbox arba slidinamoji galerija
+leidžia rodyti bet kurią nuotrauką ir peržiūrėti likusias.
+
+<a href="#galerija" class="btn-hero">Žiūrėti galeriją</a>
+Nukreipia į galeriją puslapio viduje. Vartotojas gali pradėti žiūrėti galeriją
+nuo viršaus arba spustelėti konkrečią nuotrauką apačioje, kad pradėtų nuo
+naujausių. Jeigu nori, galiu tau paruošti konkretų HTML + JS pavyzdį, kuris
+įgyvendina būtent tavo scenarijų: hero mygtukas + naujausios nuotraukos kaip
+galerijos dalis + navigacija tarp visų nuotraukų. Paruošiu HTML + JS pavyzdį,
+kuriame: yra hero mygtukas, nukreipiantis į galeriją; naujausios nuotraukos yra
+galerijos pradžioje; visos nuotraukos (naujausios + senesnės) sudaro vieną
+Lightbox galeriją, kur galima naviguoti; Lightbox veikia be klaidų, net jei
+naudojame include.js ar kitus skriptus. Ar nori, kad aš panaudočiau Lightbox2,
+kaip tavo dabartinis skriptas, ar nori PhotoSwipe/LightGallery, kurie modernesni
+ir labiau pritaikomi didelėms galerijoms?

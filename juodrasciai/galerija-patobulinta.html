@@ -1,0 +1,151 @@
+<h1>Saulės nuotraukų galerija</h1>
+
+<div class="gallery">
+  <img
+    class="thumb"
+    src="/04_nuotraukos/thumbs/sun-2025-03-14.jpg"
+    data-full="/04_nuotraukos/full/sun-2025-03-14.jpg"
+    data-caption="Saulė – 2025-03-14"
+    alt="Saulė – 2025-03-14"
+  />
+  <img
+    class="thumb"
+    src="/04_nuotraukos/thumbs/01.jpg"
+    data-full="/04_nuotraukos/full/01.jpg"
+    data-caption="Saulė – 2025-08-01"
+    alt="Saulė – 2025-08-01"
+  />
+  <!-- Galima tęsti su kitomis nuotraukomis -->
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="close" id="closeBtn">&times;</span>
+  <span class="nav prev" id="prevBtn">&#10094;</span>
+  <img id="lightboxImg" src="" alt="" />
+  <div class="caption" id="caption"></div>
+  <span class="nav next" id="nextBtn">&#10095;</span>
+</div>
+
+<style>
+  /* Galerija */
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .gallery img.thumb {
+    cursor: pointer;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.2s;
+  }
+  .gallery img.thumb:hover {
+    transform: scale(1.05);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  .lightbox img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 6px;
+  }
+  .caption {
+    margin-top: 10px;
+    color: #fff;
+    font-size: 1.1em;
+    text-align: center;
+  }
+  .close,
+  .nav {
+    position: absolute;
+    color: #fff;
+    font-size: 2em;
+    cursor: pointer;
+    user-select: none;
+  }
+  .close {
+    top: 20px;
+    right: 30px;
+  }
+  .nav.prev {
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .nav.next {
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+</style>
+
+<script>
+  const thumbs = document.querySelectorAll(".gallery img.thumb");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const caption = document.getElementById("caption");
+  let currentIndex = 0;
+
+  // Atidaryti lightbox paspaudus miniatiūrą
+  thumbs.forEach((thumb, index) => {
+    thumb.addEventListener("click", () => {
+      currentIndex = index;
+      showImage();
+      lightbox.style.display = "flex";
+    });
+  });
+
+  function showImage() {
+    const thumb = thumbs[currentIndex];
+    lightboxImg.src = thumb.dataset.full;
+    lightboxImg.alt = thumb.alt || "";
+    caption.textContent = thumb.dataset.caption || "";
+  }
+
+  // Navigacija
+  document.getElementById("prevBtn").addEventListener("click", () => {
+    currentIndex = (currentIndex - 1 + thumbs.length) % thumbs.length;
+    showImage();
+  });
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % thumbs.length;
+    showImage();
+  });
+
+  // Uždarymas
+  document.getElementById("closeBtn").addEventListener("click", () => {
+    lightbox.style.display = "none";
+  });
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.style.display = "none";
+  });
+
+  // ESC mygtukas
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") lightbox.style.display = "none";
+  });
+</script>
+
+// Puiku! 😄 Pradėsime nuo tavo galerijos HTML/CSS/JS kodo ir adaptuosime jį
+taip, kad: Lightbox rodytų tik data-full nuotraukas, o ne automatiškai keistų
+src pagal thumbs/full. CSS būtų tvarkingas, modernus ir reaguojantis į ekraną.
+JS būtų saugus ir aiškus, su navigacija, uždarymu ir ESC funkcija. Miniatiūros
+ir lightbox būtų lengvai plėtojami ateityje. Žemiau yra pilnai adaptuota tavo
+galerijos versija://
